@@ -2,7 +2,7 @@
 name: animated-ppt-skill
 description: 制作、诊断和精修 PowerPoint，尤其适用于已有 PPT 的布局重构、侧栏整理、保留母版和可编辑内容，以及 Morph、触发器和嵌入媒体的安全修改。区分结构检查、逐页视觉检查与实际播放验证；纯文本大纲请求不必启动完整制稿流程。
 metadata:
-  version: "3.3.1-r1"
+  version: "3.6.0"
 ---
 
 # 动画PPTskill
@@ -39,6 +39,7 @@ metadata:
 | 职业规划、求职答辩、个人成果及证据展示 | [17 职规与成果展示](references/17-职规与成果展示蒸馏.md)、[8 种版式配方](assets/layout-recipes/career-evidence.json) |
 | 模板和组件 | [10 模板学习](references/10-模板学习与Design-DNA.md) |
 | 视觉和字体 | [11 视觉 QA](references/11-视觉QA标准.md)、[06 字体交付](references/06-字体与交付规范.md) |
+| 复杂路径、转盘、视差、遮罩、同步缩放 | [18 复杂原生动画](references/18-复杂原生动画编排.md)、`scripts/native_motion.py`、`examples/build_motion_demo.py` |
 | Morph、飞入、时间轴、媒体、3D | references/01 至 05 对应专题 |
 | XML 故障 | [13 故障恢复](references/13-OOXML安全与故障恢复.md) |
 | 核心方法 | [15 API 速查](references/15-核心API速查.md)、`examples/build_demo.py` |
@@ -48,6 +49,8 @@ metadata:
 动画是新建演示稿的重点交付项；除非用户明确要求静态稿，应实际写入与内容匹配的页内对象动画，并检查播放顺序。仅有页面切换或文字描述不算完成动画。动画与排版共同服务内容表达。
 
 从受众、已有内容和展示场景推导页面计划与信息层级。保留用户事实，不虚构数字、来源、视频或成果。优先建立栅格、字阶和图片比例，再补确有用途的动效。缺失非关键品牌细节可沿用参考稿并说明假设。原生图表和表格需要可编辑时，不默认栅格化。
+
+用户需要复杂动画时，按 [18](references/18-复杂原生动画编排.md) 选择路径、旋转、缩放或跨页 Morph，实际写入并验证关键动态状态。分组淡入不能代替明确要求的转盘、视差或遮罩效果。
 
 ## 改造
 

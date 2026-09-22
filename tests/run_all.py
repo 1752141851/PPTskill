@@ -17,6 +17,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
 
 SUITES = {
+    'motion': ['test_native_motion'],
     'core': ['test_core'],
     'visual': ['test_visual_audit'],
     'render': ['test_render_compare'],
