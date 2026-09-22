@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.work/
+library/
+.env
+.env.*
+!.env.example

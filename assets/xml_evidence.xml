@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  xml_evidence.xml — 真实商业模板的 OOXML 技术证据库
+
+  来源：A:\BaiduNetdiskDownload\屎盆子镶金边PPT\（124 个 pptx / 1214 页）
+  抽取日：2026-09-19
+  抽取工具：scripts/pptx_forensics.py
+
+  用途：写动画时序时，优先克隆这里的真实片段再改 spid，不要凭空构造。
+  实证数据（全库合计）：
+    slides 1214 | morph 457（100% byObject）| cTn 22582
+    clickEffect 204 | afterEffect 1758 | withEffect 3047
+    onNext 513 / onPrev 505 / onBegin 457 / onClick 40 / onStopAudio 40
+    scene3d 1004 | sp3d 946 | custGeom 6126 | grpSp 3062
+    负坐标元素 1506 | 旋转元素 1570
+-->
+<evidence>
+
+  <!-- ============ 1. 平滑切换 morph ============
+       来源：28. 丝滑齿轮转动效果+内容展示《工业革命》/ slide2
+       要点：命名空间是 p159，不是 p14；Fallback 是 fade（检测时勿混淆） -->
+  <snippet id="morph-transition" source="28.丝滑齿轮转动效果《工业革命》" slide="2">
+    <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+      <mc:Choice Requires="p159">
+        <p:transition spd="slow" p14:dur="2000">
+          <p159:morph option="byObject"/>
+        </p:transition>
+      </mc:Choice>
+      <mc:Fallback>
+        <p:transition spd="slow"><p:fade/></p:transition>
+      </mc:Fallback>
+    </mc:AlternateContent>
+    <!-- COM 交叉验证：EntryEffect=3954，Duration=2.0s（M365 Build 20326） -->
+  </snippet>
+
+  <!-- ============ 2. 伪旋转：巨型 custGeom 圆环 ============
+       来源：SS25 PPT转盘平滑套装.pptx / slide3
+       实测：尺寸/位置逐页恒定，仅 rot 递增 85~93°/页（见 02 文档完整序列表） -->
+  <snippet id="pseudo-rotation-ring" source="SS25 PPT转盘平滑套装" slide="3">
+    <p:sp>
+      <p:spPr>
+        <a:xfrm rot="2035336">                 <!-- = 33.92° -->
+          <a:off x="-5498767" y="-7797800"/>    <!-- 远在画布外 -->
+          <a:ext cx="23189534" cy="23164800"/>  <!-- 25.4 x 25.3 英寸，远超 13.33x7.5 -->
+        </a:xfrm>
+        <a:custGeom>
+          <a:avLst/>
+          <a:gdLst>
+            <a:gd name="connsiteX0" fmla="*/ 4141571 w 5522696"/>
+            <a:gd name="connsiteY0" fmla="*/ 2777452 h 5516805"/>
+          </a:gdLst>
+          <a:ahLst/>
+          <a:cxnLst>
+            <a:cxn ang="0"><a:pos x="connsiteX0" y="connsiteY0"/></a:cxn>
+          </a:cxnLst>
+          <a:rect l="l" t="t" r="r" b="b"/>
+          <a:pathLst>
+            <a:path w="5522696" h="5516805">
+              <a:moveTo><a:pt x="4141571" y="2777452"/></a:moveTo>
+              <a:lnTo><a:pt x="5522696" y="2777452"/></a:lnTo>
+              <a:lnTo><a:pt x="5511051" y="3023399"/></a:lnTo>
+              <a:close/>
+            </a:path>
+          </a:pathLst>
+        </a:custGeom>
+      </p:spPr>
+    </p:sp>
+    <!-- rot 换算：rot = round(角度 × 60000)；33.92° × 60000 = 2035200 ≈ 2035336 -->
+  </snippet>
+
+  <!-- ============ 3. 飞行构图：画布外的章节大字条 ============
+       来源：SS25 PPT转盘平滑套装 / 多页
+       实测：同一对象尺寸恒定 5014763×4127448，位置在相邻页从画布外移到画布内 -->
+  <snippet id="offcanvas-flyin" source="SS25 PPT转盘平滑套装">
+    <positions>
+      <item object="ONEPART ONE 2024年个人工作总结…" ext="5014763x4127448">
+        <page n="4" x="-5067735" y="866789"/>
+        <page n="6" x="963950"   y="-4477941"/>
+      </item>
+      <item object="TWOPART TWO 2024年个人工作业绩…" ext="5321347x4127448">
+        <page n="8"  x="-6427224" y="1043543"/>
+        <page n="10" x="963950"   y="-4561880"/>
+      </item>
+      <item object="THREEPART THREE 2024年个人存在问题…" ext="7635301x4127448">
+        <page n="12" x="-8303871" y="1043543"/>
+        <page n="14" x="963950"   y="-4671457"/>
+      </item>
+    </positions>
+  </snippet>
+
+  <!-- ============ 4. 触发器动画（点击对象A → 触发对象B 动画）============
+       来源：驻园助融，育幼有策.pptx / slide10（该页 10 个触发器）
+       读法：stCondLst 里的 tgtEl = 谁来点；childTnLst 里的 tgtEl = 谁动 -->
+  <snippet id="trigger-animation" source="驻园助融，育幼有策" slide="10">
+    <p:par>
+      <p:cTn id="15" fill="hold" nodeType="clickEffect">
+        <p:stCondLst>
+          <p:cond evt="onClick" delay="0">
+            <p:tgtEl><p:spTgt spid="77"/></p:tgtEl>   <!-- 触发器对象 -->
+          </p:cond>
+        </p:stCondLst>
+        <p:endSync evt="end" delay="0"><p:rtn val="all"/></p:endSync>
+        <p:childTnLst>
+          <p:par>
+            <p:cTn id="17" fill="hold">
+              <p:stCondLst><p:cond delay="0"/></p:stCondLst>
+              <p:childTnLst>
+                <p:animEffect transition="in" filter="fade">
+                  <p:cBhvr>
+                    <p:cTn id="18" dur="500"/>
+                    <p:tgtEl><p:spTgt spid="88"/></p:tgtEl>  <!-- 被触发的对象 -->
+                  </p:cBhvr>
+                </p:animEffect>
+              </p:childTnLst>
+            </p:cTn>
+          </p:par>
+        </p:childTnLst>
+      </p:cTn>
+    </p:par>
+  </snippet>
+
+  <!-- ============ 5. 循环强调动画（呼吸/脉动）============
+       来源：7.高级感路径动画PPT《百折不挠一往无前》/ slide2
+       实测：该文件 5 页共 272 个 cTn，100% withEffect，0 clickEffect / 0 afterEffect -->
+  <snippet id="loop-emphasis" source="7.高级感路径动画PPT" slide="2">
+    <p:par>
+      <p:cTn id="5" presetID="6" presetClass="emph" presetSubtype="0"
+             repeatCount="indefinite" autoRev="1" fill="hold" grpId="0"
+             nodeType="withEffect">
+        <p:stCondLst><p:cond delay="0"/></p:stCondLst>
+        <p:childTnLst>
+          <p:animScale>
+            <p:cBhvr>
+              <p:cTn id="6" dur="2000" fill="hold"/>
+              <p:tgtEl><p:spTgt spid="2"/></p:tgtEl>
+            </p:cBhvr>
+            <p:by x="105000" y="105000"/>   <!-- 放大到 105% -->
+          </p:animScale>
+        </p:childTnLst>
+      </p:cTn>
+    </p:par>
+  </snippet>
+
+  <!-- ============ 6. 路径动画 animMotion ============
+       来源：7.高级感路径动画PPT / slide2 -->
+  <snippet id="path-animation" source="7.高级感路径动画PPT" slide="2">
+    <p:animMotion origin="layout" path="M 3.95833E-6 4.07407E-6 L -0.00677 0.03449 "
+                  pathEditMode="relative" rAng="0" ptsTypes="AA">
+      <p:cBhvr>
+        <p:cTn id="20" dur="5000" fill="hold"/>
+        <p:tgtEl><p:spTgt spid="5"/></p:tgtEl>
+        <p:attrNameLst>
+          <p:attrName>ppt_x</p:attrName>
+          <p:attrName>ppt_y</p:attrName>
+        </p:attrNameLst>
+      </p:cBhvr>
+      <p:rCtr x="-339" y="1713"/>
+    </p:animMotion>
+  </snippet>
+
+  <!-- ============ 7. 视频（delay=indefinite 表示等待点击）============
+       来源：驻园助融，育幼有策 / slide5、slide7
+       改自动播放：delay="indefinite" → delay="0" -->
+  <snippet id="video-node" source="驻园助融，育幼有策" slide="5">
+    <p:video>
+      <p:cMediaNode>
+        <p:cTn id="2" fill="hold" display="1">
+          <p:stCondLst><p:cond delay="indefinite"/></p:stCondLst>
+        </p:cTn>
+        <p:tgtEl><p:spTgt spid="2"/></p:tgtEl>
+      </p:cMediaNode>
+    </p:video>
+  </snippet>
+
+  <!-- ============ 8. 音频（含 onStopAudio 换页停止）============
+       来源：驻园助融，育幼有策 / slide26 -->
+  <snippet id="audio-node" source="驻园助融，育幼有策" slide="26">
+    <p:audio>
+      <p:cMediaNode>
+        <p:cTn id="15" fill="hold" display="1">
+          <p:stCondLst><p:cond delay="indefinite"/></p:stCondLst>
+          <p:endCondLst>
+            <p:cond evt="onStopAudio" delay="0">
+              <p:tgtEl><p:sldTgt/></p:tgtEl>   <!-- 换页即停，防串页 -->
+            </p:cond>
+          </p:endCondLst>
+        </p:cTn>
+        <p:tgtEl><p:spTgt spid="21"/></p:tgtEl>
+      </p:cMediaNode>
+    </p:audio>
+  </snippet>
+
+  <!-- ============ 9. 3D 透视 ============
+       来源：SS29 蓝色时间轴（全库 824 scene3d + 824 sp3d，一家独大）
+       简化版来源：SS29 / slide2 -->
+  <snippet id="three-d" source="SS29 蓝色时间轴" slide="2">
+    <a:scene3d>
+      <a:camera prst="orthographicFront" fov="5400000" zoom="100000">
+        <a:rot lat="0" lon="0" rev="0"/>   <!-- 单位 1/60000 度；lon=7200000 → 20° -->
+      </a:camera>
+      <a:lightRig rig="threePt" dir="t">
+        <a:rot lat="0" lon="0" rev="0"/>
+      </a:lightRig>
+    </a:scene3d>
+    <a:sp3d extrusionH="0" contourW="12700" prstMaterial="matte">
+      <a:bevelT w="63500" h="63500" prst="circle"/>
+      <a:bevelB w="63500" h="63500" prst="circle"/>
+      <a:extrusionClr><a:srgbClr val="1F4E79"/></a:extrusionClr>
+    </a:sp3d>
+  </snippet>
+
+  <!-- ============ 10. 尺寸换算参考（16:9 画布）============
+       12192000 x 6858000 EMU = 13.333 x 7.5 英寸
+       1 英寸 = 914400 EMU ；1 磅 = 12700 EMU ；rot 1° = 60000
+       全库 119/124 个文件使用该尺寸 -->
+
+</evidence>
