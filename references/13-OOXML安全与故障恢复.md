@@ -504,8 +504,7 @@ unzip -p x.pptx ppt/slides/slide1.xml | grep -o 'spcPct val="[0-9]*"'
 # 正常应是 100000 量级；出现 1350 / 1250 这类四五位数 = 踩坑
 ```
 
-> 实锤（2026-09-21 国泰民安测试稿）：`add_textbox` 曾把行距写成 `*1000`，
-> 三行卡片文案叠成一行；改 `*100000` 后恢复正常。
+> 行距换算应使用 `*100000`；误用 `*1000` 会让多行文字挤叠。
 
 ---
 
@@ -584,8 +583,7 @@ def LETTERSPACE(page, spec):          # spec: {shape_name: spc_int}
 - `add_textbox` 已给 `rPr` 写了 `lang`/`dirty` 等属性，正则要**追加** `spc` 而不是替换整段。
 - 改完 `verify()` 不会报错（属性合法），但**必须实机渲染看**——字距是视觉项，几何审计查不出来。
 
-> 实锤（2026-09-21 李晓博作品集）：封面「LI XIAOBO」、眉标「ABOUT ME / CAPABILITY」、
-> 页脚等拉丁文本用 `spc=100~180` 拉开字距，观感明显更"杂志"。中文标题**不要加**（会散）。
+> 拉丁标题或标签可适量增加字距；中文标题需按实际视觉效果判断，避免文字松散。
 
 ---
 
@@ -607,7 +605,5 @@ def LETTERSPACE(page, spec):          # spec: {shape_name: spc_int}
 unzip -p x.pptx ppt/slides/slide2.xml | grep -o 'val="#[0-9A-Fa-f]\{6\}"'   # 有输出 = 踩坑
 ```
 
-> 实锤（2026-09-21 李晓博作品集技能版）：`set_bg_color(P1, '#14161A')` 让 6 页全带
-> `val="#..."` 背景，`verify()` 通过、`zip` 完好，但 `com_probe` 报 0x80070570。
-> 去掉 `#` 后立刻开档+导出成功。**教训：颜色常量一律以 `lstrip('#')` 过一遍再进任何 `val`。**
+> 背景色传入前应移除 `#`；结构检查通过后仍需用 PowerPoint 检查打开与渲染。
 
