@@ -101,3 +101,7 @@ python tests/acceptance/run_acceptance.py --require-delivery
 ## 运行产物与体积
 
 测试默认将每次产物写到 `%LOCALAPPDATA%/workPPTskill/runs/` 的独立子目录；无 LOCALAPPDATA 时使用系统临时目录。可用 `WORKPPT_WORKDIR` 指定技能外的根目录，单项验收支持 `--out`。历史运行不会自动覆盖或清理，按需在外部归档。索引、组件提取和实际 PPT 工作稿同样使用技能外的目录，技能分发包不包含 `.work/`、本地 `library/`、`__pycache__/` 或 `.pyc`。运行 Python 时可加 `-B` 避免写入字节码缓存。
+
+## 维护本技能时的版本备份
+
+仅在修改本技能源文件时，遵循 [仓库维护规则](AGENTS.md)：每个完成版本建立新 Git 提交、唯一快照标签并推送已配置的 origin，核对远端提交与标签。不得强制推送、覆盖旧标签或改写已备份历史；失败时如实报告未完成同步。普通 PPT 制作不触发 Git 提交，不上传用户素材。
