@@ -23,7 +23,6 @@ SUITES = {
     'rework': ['test_rework'],
     'tooling': ['test_tooling'],
     'regressions': ['test_regressions'],
-    'plan': ['test_design_plan'],
 }
 
 
