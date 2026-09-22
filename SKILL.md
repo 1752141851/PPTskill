@@ -1,11 +1,11 @@
 ---
-name: work-ppt-skill
+name: animated-ppt-skill
 description: 制作、诊断和精修 PowerPoint，尤其适用于已有 PPT 的布局重构、侧栏整理、保留母版和可编辑内容，以及 Morph、触发器和嵌入媒体的安全修改。区分结构检查、逐页视觉检查与实际播放验证；纯文本大纲请求不必启动完整制稿流程。
 metadata:
   version: "3.3.1-r1"
 ---
 
-# workPPTskill
+# 动画PPTskill
 
 按用户授权完成具体 PPT 工作。目标是内容完整、布局稳定、可编辑且验证结果可信。历史模板样例和测试通过记录只说明其覆盖的案例，不能作为任意文件可播或好看的保证。
 
@@ -94,10 +94,12 @@ python tests/acceptance/run_acceptance.py --require-delivery
 
 ## 运行产物与体积
 
-测试默认将每次产物写到 `%LOCALAPPDATA%/workPPTskill/runs/` 的独立子目录；无 LOCALAPPDATA 时使用系统临时目录。可用 `WORKPPT_WORKDIR` 指定技能外的根目录，单项验收支持 `--out`。历史运行不会自动覆盖或清理，按需在外部归档。索引、组件提取和实际 PPT 工作稿同样使用技能外的目录，技能分发包不包含 `.work/`、本地 `library/`、`__pycache__/` 或 `.pyc`。运行 Python 时可加 `-B` 避免写入字节码缓存。
+测试默认将每次产物写到 `%LOCALAPPDATA%/动画PPTskill/runs/` 的独立子目录；无 LOCALAPPDATA 时使用系统临时目录。可用 `WORKPPT_WORKDIR` 指定技能外的根目录，单项验收支持 `--out`。历史运行不会自动覆盖或清理，按需在外部归档。索引、组件提取和实际 PPT 工作稿同样使用技能外的目录，技能分发包不包含 `.work/`、本地 `library/`、`__pycache__/` 或 `.pyc`。运行 Python 时可加 `-B` 避免写入字节码缓存。
 
 ## 本次恢复与维护
 
 本版本恢复“国泰民安”测试使用的 3.3.1 策划与设计入口，撤回 3.4/3.5 的两轮蒸馏扩展；保留已修复的行距单位、背景颜色处理及 Git 备份规则，因此标为 3.3.1-r1，而非声称逐字节还原历史目录。该用户的新建测试稿以实际可播放动画为首要验收项，排版审美其次；静态页面或仅有切页效果不能代替页内对象动画。
 
 修改本技能遵循 [仓库维护规则](AGENTS.md)：每次完成版本建立新提交和唯一快照标签，推送 origin 并核对；不覆盖标签或改写已备份历史。普通制作 PPT 不提交用户素材。
+
+显示名称：动画PPTskill。`animated-ppt-skill` 是遵循技能格式要求的机器标识。GitHub 仓库地址为 `https://github.com/1752141851/PPTskill`（仓库 URL 名不支持中文）。

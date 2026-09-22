@@ -34,7 +34,7 @@ def new_work_dir(label):
     from pathlib import Path
     configured = os.environ.get('WORKPPT_WORKDIR')
     base = Path(configured).expanduser().resolve() if configured else Path(
-        os.environ.get('LOCALAPPDATA') or tempfile.gettempdir()) / 'workPPTskill' / 'runs'
+        os.environ.get('LOCALAPPDATA') or tempfile.gettempdir()) / '动画PPTskill' / 'runs'
     skill = Path(__file__).resolve().parents[1]
     base = base.resolve()
     if base == skill or skill in base.parents:

@@ -140,7 +140,7 @@ def run():
 
 def main():
     as_json = '--json' in sys.argv
-    print('== workPPTskill 环境自检 ==')
+    print('== 动画PPTskill 环境自检 ==')
     print('平台: %s %s | Python: %s' % (platform.system(), platform.release(),
                                         sys.version.split()[0]))
     print('技能包: %s' % PKG)

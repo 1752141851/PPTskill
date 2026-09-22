@@ -40,7 +40,7 @@ def main():
         suite.addTests(loader.loadTestsFromName(m))
 
     print('=' * 74)
-    print('workPPTskill 回归测试  |  套件: %s' % '、'.join(mods))
+    print('动画PPTskill 回归测试  |  套件: %s' % '、'.join(mods))
     print('=' * 74)
     res = unittest.TextTestRunner(verbosity=2 if verbose else 1).run(suite)
     n = res.testsRun
